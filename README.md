@@ -24,7 +24,7 @@ An explainable machine learning platform for cardiovascular risk exploration, mu
 
 ## Overview
 
-CardioScan evaluates 13 standard clinical variables against five trained machine-learning architectures to demonstrate how multi-factorial hemodynamic and metabolic markers compound into cardiovascular risk estimates. The system emphasizes Explainable AI (XAI) through individual feature attributions, real-time parameter sensitivity controls, and client-side verifiable clinical report generation.
+CardioScan evaluates 13 standard clinical variables against four trained machine-learning models to demonstrate how multi-factorial hemodynamic and metabolic markers compound into cardiovascular risk estimates. The system emphasizes Explainable AI (XAI) through individual feature attributions, real-time parameter sensitivity controls, and client-side verifiable clinical report generation.
 
 Built as an academic research and educational prototype, CardioScan is designed to explore production ML engineering, model interpretability, and cross-cultural user interface design in health informatics.
 
@@ -48,13 +48,13 @@ Built as an academic research and educational prototype, CardioScan is designed 
 
 ## Key Capabilities
 
-- **Multi-Model Risk Estimation:** Evaluates patient biomarker sets across Random Forest (100 trees), Logistic Regression (L2 regularized baseline), K-Nearest Neighbors, Support Vector Machine (RBF kernel with Platt scaling), and a majority-voting Consensus Ensemble.
+- **Multi-Model Risk Estimation:** Evaluates patient biomarker sets across Random Forest (100 trees), Logistic Regression (L2 regularized baseline), K-Nearest Neighbors, Support Vector Machine (RBF kernel with Platt scaling), .
 - **SHAP Prediction Explainability:** Decomposes risk predictions into Shapley Additive Explanations (TreeSHAP and LinearSHAP), quantifying the precise directional impact and magnitude each biomarker contributes relative to baseline population expectations.
 - **What-If Sensitivity Simulation:** Real-time multi-variable sensitivity controls illustrating how targeted physiological adjustments (e.g., blood pressure control or exercise ST improvement) shift model risk probabilities.
 - **Verifiable Clinical Reports:** Generates vector PDF documents with deterministic Report IDs (`CR-XXXX-XXXX`), hospital-format Patient IDs (`CS-XXXX-XXXX`), and high-density QR verification badges linking to live `/reports/:reportId` audit endpoints.
 - **Universal Internationalization & RTL:** Complete localization across 8 languages (English, Spanish, French, German, Hindi, Arabic, Chinese, Portuguese), including a fully mirrored bidirectional layout for Arabic (`dir="rtl"`).
 - **Design System Harmonization:** Verified neutral charcoal dark mode (`#17191B` base, `#202326` surfaces, `#373C40` borders, `#F2F3F3` typography) with zero pre-render flashing, alongside a preserved warm-cream light mode (`#F7F5F0`).
-- **Dual Authentication & Security:** Email and salted bcrypt password authentication alongside Firebase Google OAuth sign-in, guarded by server-verified Cloudflare Turnstile bot protection.
+- **Dual Authentication & Security:** Email and Argon2id password authentication alongside Firebase Google OAuth sign-in, guarded by server-verified Cloudflare Turnstile bot protection.
 - **Platform Telemetry & Auditing:** Administrative governance console tracking real-time model throughput, dataset deduplication audit metrics, and database operational health.
 
 ---
@@ -98,7 +98,7 @@ flowchart LR
 | **Machine Learning** | scikit-learn 1.6, SHAP, NumPy, Pandas | Model training pipelines, probability calibration, and feature attribution |
 | **Database & ORM** | PostgreSQL (Neon), SQLAlchemy 2.0 | Relational database persistence and transactional ORM sessions |
 | **Schema Migrations** | Alembic 1.13 | Reversible database schema version control |
-| **Authentication** | Firebase Admin SDK, PyJWT, passlib (bcrypt) | Federated OAuth validation, JWT session handling, and password hashing |
+| **Authentication** | Firebase Admin SDK, PyJWT, argon2-cffi (Argon2id) | Federated OAuth validation, JWT session handling, and password hashing |
 | **Bot Mitigation** | Cloudflare Turnstile | Server-side verified invisible challenge preventing automated abuse |
 | **Infrastructure** | Vercel (Frontend), Render (API) | Automated continuous integration and containerized cloud deployment |
 
